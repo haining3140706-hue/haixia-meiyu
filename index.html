@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>海峡美育 · 青花瓷版</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+:root{
+  --d:#1E3A8A;--m:#2563EB;--l:#60A5FA;
+  --pale:#DBEAFE;--mist:#EFF6FF;--white:#FAFCFF;
+  --ink:#0F172A;--mid:#475569;--light:#94A3B8;
+  --gold:#C9A96E;--gold-l:#FEF3C7;
+  --jade:#0F766E;--red:#B91C1C;
+}
+html,body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#C8D9EF;color:var(--ink);font-size:14px;line-height:1.6;}
+body{display:flex;justify-content:center;min-height:100vh;}
+
+.phone{width:100%;max-width:430px;min-height:100vh;background:var(--white);position:relative;overflow:hidden;padding-bottom:68px;box-shadow:0 0 60px rgba(30,58,138,.2);}
+
+/* 状态栏 */
+.status{height:36px;display:flex;justify-content:space-between;align-items:center;padding:0 20px;font-size:12px;font-weight:600;color:var(--d);background:var(--white);position:sticky;top:0;z-index:200;}
+
+/* 主顶栏 */
+.main-hd{padding:6px 20px 14px;display:flex;justify-content:space-between;align-items:center;background:var(--white);}
+.logo{font-size:18px;font-weight:700;color:var(--d);display:flex;align-items:center;gap:8px;font-family:"STKaiti","KaiTi",serif;letter-spacing:2px;}
+.logo-icon{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--d),var(--m));color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-family:"STKaiti",serif;box-shadow:0 4px 12px rgba(30,58,138,.3);}
+.hd-icons{display:flex;gap:14px;font-size:20px;color:var(--m);cursor:pointer;}
+
+/* 二级顶栏 */
+.sub-hd{height:52px;display:none;align-items:center;gap:12px;padding:0 16px;background:var(--white);border-bottom:1px solid var(--pale);position:sticky;top:36px;z-index:199;}
+.back{width:36px;height:36px;border-radius:50%;background:var(--mist);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--d);cursor:pointer;flex-shrink:0;}
+.sub-title{flex:1;font-size:16px;font-weight:700;color:var(--d);font-family:"STKaiti",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+/* 页面 */
+.page{display:none;animation:fadeUp .3s ease;}
+.page.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* 搜索 */
+.search{margin:0 20px 16px;background:#fff;border:1px solid var(--pale);border-radius:24px;padding:10px 16px;display:flex;align-items:center;gap:8px;box-shadow:0 2px 10px rgba(30,58,138,.06);}
+.search input{flex:1;border:none;outline:none;font-size:14px;background:transparent;color:var(--ink);}
+
+/* Banner */
+.banner{margin:0 20px 20px;height:150px;border-radius:20px;background:linear-gradient(135deg,var(--d),var(--m));position:relative;overflow:hidden;padding:22px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 28px rgba(30,58,138,.3);}
+.banner::before{content:"";position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;border:2px solid rgba(255,255,255,.1);}
+.banner::after{content:"✦";position:absolute;right:24px;top:50%;transform:translateY(-50%);font-size:90px;opacity:.12;font-family:"STKaiti",serif;}
+.banner h2{font-size:22px;font-weight:700;font-family:"STKaiti",serif;letter-spacing:2px;position:relative;z-index:2;}
+.banner p{font-size:12px;opacity:.88;position:relative;z-index:2;}
+.banner-btn{align-self:flex-start;background:#fff;color:var(--d);border:none;padding:8px 20px;border-radius:20px;font-size:12px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.15);position:relative;z-index:2;cursor:pointer;}
+
+/* 区块头 */
+.sec-hd{padding:0 20px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.sec-hd h3{font-size:16px;font-weight:700;color:var(--d);display:flex;align-items:center;gap:6px;}
+.sec-hd h3::before{content:"";width:4px;height:16px;background:linear-gradient(180deg,var(--d),var(--m));border-radius:2px;}
+.sec-hd .more{font-size:12px;color:var(--light);cursor:pointer;}
+
+/* 工具格 */
+.tools-grid{margin:0 20px 24px;background:#fff;border-radius:18px;padding:16px 8px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;border:1px solid var(--pale);box-shadow:0 4px 16px rgba(30,58,138,.06);}
+.tool{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 4px;cursor:pointer;}
+.tool-ic{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--mist);border:1px solid var(--pale);position:relative;}
+.tool-ic.hl{background:linear-gradient(135deg,var(--d),var(--m));border:none;box-shadow:0 4px 12px rgba(30,58,138,.3);}
+.tool span{font-size:11px;color:var(--mid);}
+.badge{position:absolute;top:-4px;right:-4px;background:var(--gold);color:#fff;font-size:9px;padding:1px 5px;border-radius:8px;font-weight:700;}
+
+/* 书刊 */
+.book-row{display:flex;gap:12px;padding:0 20px 6px;overflow-x:auto;scrollbar-width:none;}
+.book-row::-webkit-scrollbar{display:none;}
+.book-card{flex-shrink:0;width:130px;cursor:pointer;}
+.book-cover{width:130px;height:170px;border-radius:14px;display:flex;align-items:flex-end;padding:10px;color:#fff;font-size:13px;font-weight:700;line-height:1.3;box-shadow:0 6px 18px rgba(30,58,138,.22);position:relative;overflow:hidden;font-family:"STKaiti",serif;}
+.book-cover::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.45));}
+.book-cover::after{content:"✦";position:absolute;top:10px;left:10px;color:rgba(255,255,255,.4);font-size:14px;}
+.book-cover span{position:relative;z-index:2;letter-spacing:1px;}
+.bk-badge{position:absolute;top:8px;right:8px;z-index:3;background:rgba(255,255,255,.95);color:var(--d);font-size:9px;padding:2px 7px;border-radius:8px;font-weight:700;}
+.b1{background:linear-gradient(135deg,#1E3A8A,#4338CA);}
+.b2{background:linear-gradient(135deg,#1E40AF,#2563EB);}
+.b3{background:linear-gradient(135deg,#0C4A6E,#1E3A8A);}
+.b4{background:linear-gradient(135deg,#312E81,#1E3A8A);}
+.b5{background:linear-gradient(135deg,#075985,#2563EB);}
+.book-info{margin-top:8px;}
+.book-info .t{font-size:13px;font-weight:600;color:var(--ink);}
+.book-info .m{font-size:11px;color:var(--light);margin-top:2px;}
+
+/* 讲座 */
+.lec-list{padding:0 20px;}
+.lec-card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;display:flex;gap:12px;border:1px solid var(--pale);box-shadow:0 2px 10px rgba(30,58,138,.04);cursor:pointer;}
+.lec-date{flex-shrink:0;width:56px;height:56px;background:linear-gradient(135deg,var(--pale),var(--l));color:var(--d);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.lec-date .day{font-size:20px;font-weight:700;line-height:1;}
+.lec-date .mon{font-size:10px;margin-top:2px;}
+.lec-info{flex:1;min-width:0;}
+.lec-info h4{font-size:14px;font-weight:600;}
+.lec-info p{font-size:11px;color:var(--light);}
+.lec-tags{display:flex;gap:6px;margin-top:6px;}
+.lec-tags span{font-size:10px;padding:2px 8px;border-radius:8px;background:var(--mist);color:var(--m);}
+.join-btn{flex-shrink:0;align-self:center;background:linear-gradient(135deg,var(--d),var(--m));color:#fff;border:none;padding:7px 16px;border-radius:14px;font-size:11px;font-weight:700;box-shadow:0 3px 8px rgba(30,58,138,.25);cursor:pointer;}
+
+/* 课程分类 */
+.cat-tabs{display:flex;gap:8px;padding:0 20px 16px;overflow-x:auto;scrollbar-width:none;}
+.cat-tabs::-webkit-scrollbar{display:none;}
+.cat{flex-shrink:0;padding:6px 16px;background:#fff;border-radius:16px;font-size:13px;color:var(--mid);border:1px solid var(--pale);cursor:pointer;}
+.cat.active{background:linear-gradient(135deg,var(--d),var(--m));color:#fff;border-color:transparent;box-shadow:0 4px 10px rgba(30,58,138,.25);}
+
+/* 课程列表 */
+.course-list{padding:0 20px;}
+.course-card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;display:flex;gap:14px;border:1px solid var(--pale);box-shadow:0 2px 10px rgba(30,58,138,.04);cursor:pointer;}
+.cc-cov{flex-shrink:0;width:90px;height:120px;border-radius:10px;}
+.cc-info{flex:1;display:flex;flex-direction:column;justify-content:space-between;min-width:0;}
+.cc-info h4{font-size:15px;font-weight:600;}
+.cc-desc{font-size:12px;color:var(--mid);margin-top:4px;line-height:1.5;}
+.cc-meta{display:flex;align-items:center;gap:8px;margin-top:8px;}
+.cc-lv{font-size:11px;color:var(--light);flex-shrink:0;}
+.prog{flex:1;height:4px;background:var(--pale);border-radius:2px;overflow:hidden;}
+.prog-in{height:100%;background:linear-gradient(90deg,var(--d),var(--m));}
+
+/* 创作 */
+.create-hd{margin:0 20px 20px;background:linear-gradient(135deg,var(--d),var(--m));border-radius:20px;padding:24px;color:#fff;position:relative;overflow:hidden;}
+.create-hd::before{content:"畫";position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:110px;opacity:.12;font-family:"STKaiti",serif;}
+.create-hd h2{font-size:22px;font-weight:700;font-family:"STKaiti",serif;letter-spacing:2px;position:relative;z-index:2;}
+.create-hd p{font-size:13px;opacity:.9;position:relative;z-index:2;margin-top:4px;}
+.style-grid{margin:0 20px 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.style-c{aspect-ratio:1;border-radius:14px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:8px;box-shadow:0 4px 12px rgba(30,58,138,.15);cursor:pointer;}
+.style-c span{background:rgba(255,255,255,.95);color:var(--d);padding:3px 10px;border-radius:10px;font-size:10px;font-weight:700;}
+.sc1{background:linear-gradient(135deg,#1E3A8A,#4338CA);}
+.sc2{background:linear-gradient(135deg,#1E40AF,#2563EB);}
+.sc3{background:linear-gradient(135deg,#0C4A6E,#075985);}
+.sc4{background:linear-gradient(135deg,#2563EB,#60A5FA);}
+.sc5{background:linear-gradient(135deg,#312E81,#1E3A8A);}
+.sc6{background:linear-gradient(135deg,#1E3A8A,#0C4A6E);}
+.prompt-box{margin:0 20px 20px;background:#fff;border-radius:18px;padding:16px;border:1px solid var(--pale);box-shadow:0 2px 12px rgba(30,58,138,.06);}
+.prompt-box textarea{width:100%;border:none;outline:none;resize:none;font-family:inherit;font-size:14px;min-height:60px;color:var(--ink);}
+.prompt-acts{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px dashed var(--pale);}
+.prompt-tools{display:flex;gap:12px;font-size:18px;color:var(--m);}
+.gen-btn{background:linear-gradient(135deg,var(--d),var(--m));color:#fff;border:none;padding:8px 22px;border-radius:20px;font-size:13px;font-weight:700;box-shadow:0 4px 12px rgba(30,58,138,.3);cursor:pointer;}
+.works-grid{margin:0 20px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.work-c{aspect-ratio:3/4;border-radius:14px;position:relative;overflow:hidden;box-shadow:0 4px 12px rgba(30,58,138,.15);cursor:pointer;}
+.wc1{background:linear-gradient(135deg,var(--d),var(--m));}
+.wc2{background:linear-gradient(135deg,#075985,var(--d));}
+.wc3{background:linear-gradient(135deg,var(--m),var(--l));}
+.wc4{background:linear-gradient(135deg,#312E81,var(--d));}
+.w-score{position:absolute;top:8px;right:8px;background:var(--gold);color:#fff;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;}
+.w-label{position:absolute;bottom:8px;left:8px;background:rgba(255,255,255,.95);color:var(--d);padding:3px 8px;border-radius:8px;font-size:10px;font-weight:700;}
+
+/* 学情 */
+.stats-hd{padding:0 20px 16px;}
+.stats-hd h2{font-size:22px;color:var(--d);font-family:"STKaiti",serif;letter-spacing:2px;}
+.stats-hd p{font-size:12px;color:var(--light);margin-top:4px;}
+.stat-row{margin:0 20px 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.stat-c{background:#fff;border-radius:14px;padding:14px 10px;text-align:center;border:1px solid var(--pale);}
+.stat-c .n{font-size:22px;font-weight:700;color:var(--d);}
+.stat-c .l{font-size:11px;color:var(--light);margin-top:2px;}
+.chart-c{margin:0 20px 20px;background:#fff;border-radius:18px;padding:18px;border:1px solid var(--pale);}
+.chart-c h4{font-size:14px;font-weight:600;color:var(--d);margin-bottom:14px;}
+.bars{height:120px;display:flex;align-items:flex-end;gap:6px;padding-bottom:20px;border-bottom:1px solid var(--pale);}
+.bar{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--m),var(--d));position:relative;}
+.bar::after{content:attr(data-d);position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--light);}
+.medal-c{margin:0 20px 20px;background:linear-gradient(135deg,var(--gold-l),#FDE68A);border-radius:18px;padding:16px;display:flex;align-items:center;gap:14px;border:1px solid #FCD34D;cursor:pointer;}
+.medal-ic{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#92400E);display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 4px 14px rgba(201,169,110,.45);}
+.medal-info h4{font-size:14px;color:#78350F;}
+.medal-info p{font-size:11px;color:#92400E;margin-top:2px;}
+.know-c{margin:0 20px;background:#fff;border-radius:18px;padding:16px;border:1px solid var(--pale);}
+.know-c h4{font-size:14px;font-weight:600;color:var(--d);margin-bottom:14px;}
+.k-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed var(--pale);}
+.k-row:last-child{border-bottom:none;}
+.k-row .kn{font-size:13px;}
+.k-bar{width:120px;height:6px;background:var(--pale);border-radius:3px;overflow:hidden;}
+.k-fill{height:100%;background:linear-gradient(90deg,var(--m),var(--d));}
+
+/* 我的 */
+.profile-hd{margin:0 20px 20px;background:linear-gradient(135deg,var(--d),var(--m));border-radius:20px;padding:24px;color:#fff;position:relative;overflow:hidden;}
+.profile-hd::before{content:"藝";position:absolute;right:-10px;bottom:-40px;font-size:180px;font-family:"STKaiti",serif;color:rgba(255,255,255,.08);}
+.profile-hd::after{content:"";position:absolute;top:-40px;right:-40px;width:140px;height:140px;border-radius:50%;border:2px solid rgba(255,255,255,.1);}
+.profile-top{display:flex;align-items:center;gap:14px;position:relative;z-index:2;}
+.avatar{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--pale),#fff);display:flex;align-items:center;justify-content:center;font-size:30px;border:3px solid rgba(255,255,255,.4);}
+.profile-info h3{font-size:17px;font-weight:700;}
+.profile-info p{font-size:12px;opacity:.85;margin-top:2px;}
+.p-tags{margin-top:6px;display:flex;gap:6px;}
+.p-tags span{font-size:10px;padding:2px 8px;background:rgba(255,255,255,.22);border-radius:8px;}
+.p-stats{display:flex;justify-content:space-around;margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.2);position:relative;z-index:2;}
+.p-stats .it{text-align:center;}
+.p-stats .it .n{font-size:20px;font-weight:700;}
+.p-stats .it .l{font-size:11px;opacity:.85;margin-top:2px;}
+.menu-c{margin:0 20px 16px;background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--pale);}
+.menu-row{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--mist);cursor:pointer;}
+.menu-row:last-child{border-bottom:none;}
+.menu-ic{width:36px;height:36px;border-radius:10px;background:var(--mist);color:var(--d);display:flex;align-items:center;justify-content:center;font-size:18px;}
+.menu-row .lb{flex:1;font-size:14px;}
+.menu-row .vl{font-size:12px;color:var(--light);}
+.menu-row::after{content:"›";color:var(--light);font-size:20px;margin-left:4px;}
+
+/* 课程详情 */
+.cd-hero{margin:0 20px 20px;background:linear-gradient(135deg,var(--d),var(--m));border-radius:20px;padding:20px;color:#fff;display:flex;gap:16px;position:relative;overflow:hidden;}
+.cd-hero::after{content:"畫";position:absolute;right:-10px;bottom:-30px;font-size:140px;font-family:"STKaiti",serif;color:rgba(255,255,255,.1);}
+.cd-cover{flex-shrink:0;width:90px;height:120px;border-radius:10px;background:linear-gradient(135deg,#4338CA,var(--d));display:flex;align-items:flex-end;padding:8px;font-size:11px;font-weight:700;font-family:"STKaiti",serif;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25);position:relative;z-index:2;}
+.cd-info{flex:1;position:relative;z-index:2;}
+.cd-info h2{font-size:18px;font-weight:700;font-family:"STKaiti",serif;letter-spacing:1px;}
+.cd-sub{font-size:12px;opacity:.85;margin-top:4px;}
+.cd-tags{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;}
+.cd-tags span{font-size:10px;padding:3px 8px;background:rgba(255,255,255,.22);border-radius:8px;}
+.svc-list{margin:0 20px 20px;background:#fff;border-radius:18px;padding:16px;border:1px solid var(--pale);}
+.svc-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--pale);cursor:pointer;}
+.svc-item:last-child{border-bottom:none;}
+.svc-ic{width:40px;height:40px;border-radius:12px;background:var(--mist);color:var(--d);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.svc-info{flex:1;min-width:0;}
+.svc-info h5{font-size:13px;font-weight:600;}
+.svc-info p{font-size:11px;color:var(--light);margin-top:2px;}
+.svc-btn{font-size:11px;color:var(--m);font-weight:700;padding:4px 10px;border:1px solid var(--m);border-radius:12px;flex-shrink:0;}
+.graph-c{margin:0 20px 20px;background:#fff;border-radius:18px;padding:18px;border:1px solid var(--pale);}
+.graph-c h4{font-size:14px;font-weight:600;color:var(--d);margin-bottom:16px;}
+.graph-wrap{position:relative;height:260px;background:radial-gradient(circle at center,var(--mist),transparent 70%);border-radius:14px;}
+.gn{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;text-align:center;box-shadow:0 4px 12px rgba(30,58,138,.2);cursor:pointer;}
+.gn.ct{width:80px;height:80px;left:50%;top:50%;transform:translate(-50%,-50%);background:linear-gradient(135deg,var(--d),var(--m));color:#fff;font-size:13px;z-index:3;font-family:"STKaiti",serif;}
+.gn.br{width:62px;height:62px;background:#fff;color:var(--d);border:2px solid var(--m);padding:4px;line-height:1.2;z-index:2;}
+.gn.n1{left:6%;top:6%;}.gn.n2{right:6%;top:6%;}.gn.n3{left:2%;bottom:10%;}.gn.n4{right:2%;bottom:10%;}.gn.n5{left:50%;top:1%;transform:translateX(-50%);}.gn.n6{left:50%;bottom:1%;transform:translateX(-50%);}
+.ch-list{margin:0 20px 20px;background:#fff;border-radius:18px;padding:16px;border:1px solid var(--pale);}
+.ch-list h4{font-size:14px;font-weight:600;color:var(--d);margin-bottom:12px;}
+.ch-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--pale);cursor:pointer;}
+.ch-item:last-child{border-bottom:none;}
+.ch-num{width:28px;height:28px;border-radius:50%;background:var(--pale);color:var(--d);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;}
+.ch-num.done{background:linear-gradient(135deg,var(--d),var(--m));color:#fff;}
+.ch-body{flex:1;min-width:0;}
+.ch-body h5{font-size:13px;font-weight:500;}
+.ch-body p{font-size:11px;color:var(--light);margin-top:2px;}
+.ch-st{font-size:16px;color:var(--light);}
+.ch-st.done{color:var(--jade);}
+.btm-act{position:sticky;bottom:68px;margin:0 20px;background:#fff;padding:12px;border-radius:16px;display:flex;gap:10px;align-items:center;border:1px solid var(--pale);box-shadow:0 -4px 16px rgba(30,58,138,.08);z-index:10;}
+.ic-btn{width:40px;height:40px;border-radius:50%;background:var(--mist);color:var(
+--d);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;flex-shrink:0;}
+.prim-btn{flex:1;padding:12px;background:linear-gradient(135deg,var(--d),var(--m));color:#fff;border:none;border-radius:24px;font-size:14px;font-weight:700;box-shadow:0 4px 12px rgba(30,58,138,.3);cursor:pointer;}
+
+/* AI 对话 */
+.chat-wrap{padding:0 16px 90px;overflow-y:auto;}
+.chat-tip{text-align:center;font-size:11px;color:var(--light);padding:8px 0 16px;}
+.msg{margin-bottom:14px;display:flex;gap:8px;animation:fadeUp .35s ease;}
+.msg-av{width:32px;height:32px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;}
+.msg-av.ai{background:linear-gradient(135deg,var(--d),var(--m));color:#fff;}
+.msg-av.me{background:linear-gradient(135deg,var(--gold),#92400E);color:#fff;}
+.bubble{max-width:76%;padding:10px 14px;border-radius:14px;font-size:13px;line-height:1.7;white-space:pre-line;}
+.msg.ai .bubble{background:#fff;border:1px solid var(--pale);border-top-left-radius:4px;color:var(--ink);box-shadow:0 2px 8px rgba(30,58,138,.05);}
+.msg.me{flex-direction:row-reverse;}
+.msg.me .bubble{background:linear-gradient(135deg,var(--d),var(--m));color:#fff;border-top-right-radius:4px;}
+.bubble-ref{margin-top:8px;padding-top:8px;border-top:1px dashed var(--pale);font-size:11px;color:var(--light);}
+.bubble-ref strong{color:var(--d);}
+.ai-img{margin-top:8px;aspect-ratio:4/3;border-radius:10px;background:linear-gradient(135deg,var(--m),var(--d));display:flex;align-items:center;justify-content:center;color:#fff;font-size:36px;font-family:"STKaiti",serif;}
+.quick-qs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px 40px;}
+.qq{font-size:12px;padding:6px 12px;background:#fff;border:1px solid var(--pale);color:var(--m);border-radius:14px;cursor:pointer;}
+.chat-bar{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:0 auto;background:#fff;padding:10px 16px;display:flex;gap:10px;align-items:center;border-top:1px solid var(--pale);z-index:100;}
+.chat-bar .tb{width:36px;height:36px;border-radius:50%;background:var(--mist);color:var(--d);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;cursor:pointer;}
+.chat-bar input{flex:1;padding:10px 16px;background:var(--mist);border:none;outline:none;border-radius:20px;font-size:13px;color:var(--ink);}
+.chat-send{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--d),var(--m));color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;cursor:pointer;}
+
+/* 作品提交 */
+.sub-card{margin:0 20px 16px;background:#fff;border-radius:18px;padding:18px;border:1px solid var(--pale);}
+.sub-card h4{font-size:14px;font-weight:600;color:var(--d);margin-bottom:12px;}
+.upload-a{aspect-ratio:4/3;border:2px dashed var(--m);border-radius:14px;background:var(--mist);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--m);cursor:pointer;position:relative;}
+.upload-a.filled{background:linear-gradient(135deg,var(--d),var(--m));border:none;color:#fff;}
+.upload-a.filled::after{content:"《青绿山水习作》";position:absolute;bottom:14px;background:rgba(255,255,255,.95);color:var(--d);padding:4px 12px;border-radius:10px;font-size:11px;font-weight:700;}
+.up-ic{font-size:32px;}
+.form-row{margin-top:14px;}
+.form-row label{display:block;font-size:12px;color:var(--mid);margin-bottom:6px;}
+.form-row input,.form-row textarea,.form-row select{width:100%;padding:10px 14px;background:var(--mist);border:1px solid var(--pale);border-radius:10px;font-size:13px;outline:none;font-family:inherit;color:var(--ink);}
+.form-row textarea{resize:none;min-height:70px;}
+.full-btn{width:calc(100% - 40px);margin:0 20px 16px;padding:14px;background:linear-gradient(135deg,var(--d),var(--m));color:#fff;border:none;border-radius:24px;font-size:15px;font-weight:700;box-shadow:0 6px 16px rgba(30,58,138,.3);cursor:pointer;display:block;}
+
+/* 老师点评 */
+.review-c{margin:0 20px 16px;background:#fff;border-radius:18px;padding:16px;border:1px solid var(--pale);}
+.review-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.review-hd h4{font-size:14px;font-weight:600;color:var(--d);}
+.score-big{font-size:28px;font-weight:700;color:var(--gold);font-family:"STKaiti",serif;}
+.score-dims{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;}
+.dim{background:var(--mist);padding:10px 8px;border-radius:10px;text-align:center;}
+.dim .dl{font-size:10px;color:var(--light);}
+.dim .dv{font-size:15px;font-weight:700;color:var(--d);margin-top:2px;}
+.t-comment{display:flex;gap:10px;padding:12px;background:var(--mist);border-radius:12px;}
+.t-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#92400E);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0;}
+.t-txt h5{font-size:12px;color:var(--d);}
+.t-txt .tm{font-size:10px;color:var(--light);margin-left:6px;font-weight:400;}
+.t-txt p{font-size:12px;color:var(--mid);margin-top:4px;line-height:1.6;}
+
+/* 历史提交 */
+.hist-list{padding:0 20px;}
+.hist-item{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;display:flex;gap:12px;align-items:center;border:1px solid var(--pale);cursor:pointer;}
+.hist-cov{width:54px;height:54px;border-radius:10px;background:linear-gradient(135deg,var(--d),var(--m));flex-shrink:0;}
+.hist-info{flex:1;min-width:0;}
+.hist-info h5{font-size:13px;font-weight:600;}
+.hist-info p{font-size:11px;color:var(--light);margin-top:2px;}
+.hist-st{font-size:11px;padding:3px 10px;border-radius:10px;flex-shrink:0;}
+.hist-st.pass{background:rgba(15,118,110,.1);color:var(--jade);}
+.hist-st.pend{background:rgba(201,169,110,.15);color:var(--gold);}
+
+/* 讲座详情 */
+.lec-hero{margin:0 20px 20px;background:linear-gradient(135deg,var(--d),var(--m));border-radius:20px;padding:24px;color:#fff;position:relative;overflow:hidden;}
+.lec-hero::before{content:"";position:absolute;top:-30px;right:-30px;width:180px;height:180px;border-radius:50%;border:2px solid rgba(255,255,255,.12);}
+.lec-hero::after{content:"講";position:absolute;right:10px;bottom:-30px;font-size:130px;font-family:"STKaiti",serif;color:rgba(255,255,255,.1);}
+.live-tag{display:inline-block;padding:4px 10px;border-radius:10px;background:rgba(255,255,255,.22);font-size:11px;margin-bottom:12px;position:relative;z-index:2;}
+.live-tag::before{content:"●";color:#EF4444;margin-right:4px;animation:blink 1.5s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.lec-hero h2{font-size:20px;font-weight:700;line-height:1.4;font-family:"STKaiti",serif;letter-spacing:1px;position:relative;z-index:2;}
+.lec-meta{margin-top:14px;display:flex;gap:10px;font-size:12px;opacity:.9;position:relative;z-index:2;flex-wrap:wrap;}
+.speaker-c{margin:0 20px 20px;background:#fff;border-radius:18px;padding:16px;border:1px solid var(--pale);display:flex;gap:14px;}
+.sp-av{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#92400E);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;border:3px solid var(--gold-l);}
+.sp-info{flex:1;}
+.sp-info h4{font-size:15px;font-weight:700;color:var(--d);display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.v-badge{font-size:10px;padding:2px 6px;border-radius:6px;background:var(--gold);color:#fff;font-weight:700;}
+.sp-info .sp-title{font-size:12px;color:var(--mid);margin-top:2px;}
+.sp-info .bio{font-size:11px;color:var(--light);margin-top:6px;line-height:1.6;}
+.detail-c{margin:0 20px 20px;background:#fff;border-radius:18px;padding:18px;border:1px solid var(--pale);}
+.detail-c h4{font-size:14px;font-weight:600;color:var(--d);margin-bottom:12px;display:flex;align-items:center;gap:6px;}
+.detail-c h4::before{content:"";width:3px;height:14px;background:linear-gradient(180deg,var(--d),var(--m));border-radius:2px;}
+.detail-c p{font-size:13px;color:var(--mid);line-height:1.8;}
+.agenda{margin-top:6px;}
+.ag-item{display:flex;gap:14px;padding:10px 0;border-bottom:1px dashed var(--pale);}
+.ag-item:last-child{border-bottom:none;}
+.ag-time{font-size:12px;color:var(--m);font-weight:700;flex-shrink:0;width:52px;}
+.ag-body h5{font-size:13px;font-weight:600;}
+.ag-body p{font-size:11px;color:var(--light);margin-top:2px;}
+.reg-c{margin:0 20px 16px;background:#fff;border-radius:18px;padding:18px;border:1px solid var(--pale);}
+.reg-c h4{font-size:14px;font-weight:600;color:var(--d);margin-bottom:14px;}
+.slot-row{background:var(--mist);border-radius:10px;padding:10px 14px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:12px;}
+.slot-row .sn{color:var(--red);font-weight:700;}
+.slot-prog{width:100px;height:4px;background:#fff;border-radius:2px;overflow:hidden;margin:0 8px;}
+.slot-bar{height:100%;width:78%;background:linear-gradient(90deg,var(--m),var(--d));}
+
+/* 勋章 */
+.medal-grid{margin:0 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.medal-item{background:#fff;border-radius:16px;padding:14px 8px;text-align:center;border:1px solid var(--pale);cursor:pointer;}
+.medal-item .mi{font-size:36px;margin-bottom:6px;}
+.medal-item h5{font-size:12px;font-weight:600;color:var(--d);}
+.medal-item p{font-size:10px;color:var(--light);margin-top:2px;}
+.medal-item.locked{opacity:.4;filter:grayscale(1);}
+
+/* 错题本 */
+.wrong-list{padding:0 20px;}
+.wrong-item{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;border:1px solid var(--pale);cursor:pointer;}
+.wi-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.wi-hd .wi-tag{font-size:11px;padding:2px 8px;border-radius:8px;background:rgba(185,28,28,.08);color:var(--red);}
+.wrong-item h5{font-size:14px;font-weight:600;margin-bottom:6px;}
+.wrong-item .wi-ans{font-size:12px;color:var(--mid);line-height:1.6;}
+.wi-ft{margin-top:10px;display:flex;gap:8px;}
+.wi-btn{font-size:11px;padding:5px 12px;border-radius:10px;border:1px solid var(--pale);color:var(--m);background:var(--mist);cursor:pointer;}
+
+/* 学习计划 */
+.plan-c{margin:0 20px 16px;background:#fff;border-radius:18px;padding:18px;border:1px solid var(--pale);}
+.plan-c h4{font-size:14px;font-weight:600;color:var(--d);margin-bottom:14px;}
+.plan-week{display:flex;gap:6px;margin-bottom:16px;}
+.plan-day{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.plan-day .pd{font-size:10px;color:var(--light);}
+.plan-day .pn{width:32px;height:32px;border-radius:50%;background:var(--mist);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mid);}
+.plan-day .pn.done{background:linear-gradient(135deg,var(--d),var(--m));color:#fff;}
+.plan-day .pn.today{background:linear-gradient(135deg,var(--gold),#92400E);color:#fff;}
+.plan-item{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--pale);}
+.plan-item:last-child{border-bottom:none;}
+.plan-time{font-size:11px;color:var(--m);font-weight:700;flex-shrink:0;width:50px;}
+.plan-body{flex:1;}
+.plan-body h5{font-size:13px;font-weight:600;}
+.plan-body p{font-size:11px;color:var(--light);margin-top:2px;}
+.plan-done{font-size:16px;}
+
+/* 古诗词 */
+.poem-card{margin:0 20px 16px;background:linear-gradient(135deg,var(--d),var(--m));border-radius:20px;padding:24px;color:#fff;position:relative;overflow:hidden;}
+.poem-card::after{content:"詩";position:absolute;right:-10px;bottom:-30px;font-size:140px;font-family:"STKaiti",serif;color:rgba(255,255,255,.1);}
+.poem-card h3{font-size:20px;font-weight:700;font-family:"STKaiti",serif;letter-spacing:3px;position:relative;z-index:2;}
+.poem-card .author{font-size:12px;opacity:.8;margin-top:4px;position:relative;z-index:2;}
+.poem-card .lines{margin-top:14px;font-size:15px;line-height:2.4;font-family:"STKaiti",serif;letter-spacing:2px;position:relative;z-index:2;}
+.poem-actions{margin:0 20px 16px;display:flex;gap:10px;}
+.poem-btn{flex:1;padding:12px;background:#fff;border:1px solid var(--pale);border-radius:14px;text-align:center;font-size:13px;font-weight:600;color:var(--d);cursor:pointer;}
+.poem-btn.active{background:linear-gradient(135deg,var(--d),var(--m));color:#fff;border:none;}
+.poem-explain{margin:0 20px 16px;background:#fff;border-radius:18px;padding:16px;border:1px solid var(--pale);}
+.poem-explain h4{font-size:14px;font-weight:600;color:var(--d);margin-bottom:10px;}
+.poem-explain p{font-size:13px;color:var(--mid);line-height:1.8;}
+
+/* 反馈 */
+.fb-list{padding:0 20px;}
+.fb-item{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;border:1px solid var(--pale);}
+.fb-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.fb-hd h5{font-size:13px;font-weight:600;}
+.fb-st{font-size:10px;padding:2px 8px;border-radius:8px;}
+.fb-st.replied{background:rgba(15,118,110,.1);color:var(--jade);}
+.fb-st.pending{background:rgba(201,169,110,.15);color:var(--gold);}
+.fb-item p{font-size:12px;color:var(--mid);line-height:1.6;}
+.fb-reply{margin-top:10px;padding:10px;background:var(--mist);border-radius:10px;font-size:12px;color:var(--mid);border-left:3px solid var(--m);}
+
+/* 设置 */
+.setting-c{margin:0 20px 16px;background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--pale);}
+.setting-row{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--mist);}
+.setting-row:last-child{border-bottom:none;}
+.sr-ic{width:36px;height:36px;border-radius:10px;background:var(--mist);display:flex;align-items:center;justify-content:center;font-size:18px;}
+.sr-lb{flex:1;font-size:14px;}
+.sr-val{font-size:12px;color:var(--light);}
+.toggle{width:44px;height:24px;border-radius:12px;background:linear-gradient(135deg,var(--d),var(--m));position:relative;cursor:pointer;flex-shrink:0;}
+.toggle::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;right:3px;box-shadow:0 2px 4px rgba(0,0,0,.2);}
+.toggle.off{background:#E2E8F0;}
+.toggle.off::after{right:auto;left:3px;}
+
+/* 通知 */
+.notif-list{padding:0 20px;}
+.notif-item{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;display:flex;gap:12px;border:1px solid var(--pale);cursor:pointer;}
+.notif-ic{width:40px;height:40px;border-radius:50%;background:var(--mist);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.notif-body{flex:1;min-width:0;}
+.notif-body h5{font-size:13px;font-weight:600;}
+.notif-body p{font-size:12px;color:var(--mid);margin-top:2px;line-height:1.5;}
+.notif-time{font-size:10px;color:var(--light);margin-top:4px;}
+.notif-dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex-shrink:0;align-self:flex-start;margin-top:4px;}
+
+/* 作品详情 */
+.work-hero{margin:0 20px 20px;aspect-ratio:4/3;border-radius:20px;background:linear-gradient(135deg,var(--d),var(--m));display:flex;align-items:center;justify-content:center;font-size:60px;box-shadow:0 10px 28px rgba(30,58,138,.25);position:relative;overflow:hidden;}
+.work-hero-bg{position:absolute;font-family:"STKaiti",serif;color:rgba(255,255,255,.15);font-size:120px;}
+.work-hero-icon{position:relative;z-index:2;}
+.share-row{display:flex;gap:10px;padding:0 20px 20px;}
+.share-btn{flex:1;padding:12px;background:#fff;border:1px solid var(--pale);border-radius:24px;font-size:14px;font-weight:700;color:var(--d);cursor:pointer;text-align:center;}
+
+/* 全部工具 */
+.all-tools{padding:0 20px 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+
+/* Tab 栏 */
+.tab-bar{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:0 auto;height:68px;background:rgba(255,255,255,.98);backdrop-filter:blur(20px);border-top:1px solid var(--pale);display:flex;justify-content:space-around;align-items:center;z-index:100;}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--light);font-size:10px;padding:8px 0;cursor:pointer;}
+.tab .ti{font-size:22px;transition:transform .3s;}
+.tab.active{color:var(--d);}
+.tab.active .ti{transform:translateY(-2px);}
+.tab.tab-ctr{flex:0 0 60px;position:relative;}
+.tab.tab-ctr .ti{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--d),var(--m));color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 6px 16px rgba(30,58,138,.35);position:relative;top:-18px;border:3px solid #fff;}
+.tab.tab-ctr span{position:relative;top:-14px;}
+.btm-sp{height:20px;}
+.phone.sub-mode .tab-bar{display:none;}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+
+<div class="status"><span>9:41</span><span>📶 🔋</span></div>
+
+<!-- 主顶栏 -->
+<div class="main-hd" id="mainHd">
+  <div class="logo"><div class="logo-icon">艺</div>海峡美育</div>
+  <div class="hd-icons">
+    <span onclick="goTo('notif','通知中心')">🔔</span>
+    <span>📥</span>
+  </div>
+</div>
+
+<!-- 二级顶栏 -->
+<div class="sub-hd" id="subHd">
+  <div class="back" onclick="goBack()">‹</div>
+  <div class="sub-title" id="subTitle"></div>
+  <div style="font-size:20px;color:var(--m)">⋯</div>
+</div>
+
+<!-- ======== 首页 ======== -->
+<div class="page active" id="pg-home">
+  <div class="search"><span>🔍</span><input placeholder="搜索课程、作品、讲座…"/></div>
+  <div class="banner">
+    <div><h2>两岸共绘<br>童心同艺</h2><p>AI 陪你开启美育探索之旅</p></div>
+    <button class="banner-btn" onclick="goTo('course-detail','水墨丹青 · 入门篇')">立即体验 →</button>
+  </div>
+  <div class="sec-hd"><h3>AI 伴学工具</h3><span class="more" onclick="goTo('tools-all','全部工具')">全部 ›</span></div>
+  <div class="tools-grid">
+    <div class="tool" onclick="goTo('chat','AI 答疑助手')"><div class="tool-ic hl">💬<span class="badge">NEW</span></div><span>AI 答疑</span></div>
+    <div class="tool" onclick="goTo('wrong-book','AI 错题本')"><div class="tool-ic">📷</div><span>AI 错题本</span></div>
+    <div class="tool" onclick="goTo('plan','定制学习计划')"><div class="tool-ic">📅</div><span>学习计划</span></div>
+    <div class="tool" onclick="goTo('poem','AI 古诗词')"><div class="tool-ic">📜</div><span>AI 古诗词</span></div>
+    <div class="tool" onclick="goTo('medals','我的勋章')"><div class="tool-ic">🏅</div><span>学习勋章</span></div>
+    <div class="tool" onclick="switchTab('create')"><div class="tool-ic hl">🎨<span class="badge">HOT</span></div><span>AI 绘画</span></div>
+    <div class="tool" onclick="goTo('chat','AI 讲书助手')"><div class="tool-ic">📖</div><span>AI 讲书</span></div>
+    <div class="tool" onclick="goTo('course-detail','水墨丹青 · 入门篇')"><div class="tool-ic">🗺️</div><span>知识图谱</span></div>
+  </div>
+  <div class="sec-hd"><h3>精选课程</h3><span class="more" onclick="switchTab('course')">更多 ›</span></div>
+  <div class="book-row">
+    <div class="book-card" onclick="goTo('course-detail','水墨丹青 · 入门篇')">
+      <div class="book-cover b1"><span class="bk-badge">AI伴学</span><span>水墨丹青<br>入门系列</span></div>
+      <div class="book-info"><div class="t">水墨丹青</div><div class="m">三年级·24课时</div></div>
+    </div>
+    <div class="book-card" onclick="goTo('course-detail','色彩启蒙创意课')">
+      <div class="book-cover b2"><span class="bk-badge">AI伴学</span><span>色彩启蒙<br>创意课</span></div>
+      <div class="book-info"><div class="t">色彩启蒙</div><div class="m">一年级·18课时</div></div>
+    </div>
+    <div class="book-card" onclick="goTo('course-detail','翰墨书香 · 书法艺术')">
+      <div class="book-cover b3"><span class="bk-badge">AI伴学</span><span>书法艺术<br>精讲</span></div>
+      <div class="book-info"><div class="t">翰墨书香</div><div class="m">五年级·30课时</div></div>
+    </div>
+    <div class="book-card" onclick="goTo('course-detail','青花瓷美学探秘')">
+      <div class="book-cover b4"><span class="bk-badge">NEW</span><span>青花瓷<br>美学探秘</span></div>
+      <div class="book-info"><div class="t">瓷韵千年</div><div class="m
+">六年级·20课时</div></div>
+    </div>
+    <div class="book-card" onclick="goTo('course-detail','创意素描训练营')">
+      <div class="book-cover b5"><span class="bk-badge">AI伴学</span><span>创意素描<br>训练营</span></div>
+      <div class="book-info"><div class="t">创意素描</div><div class="m">四年级·16课时</div></div>
+    </div>
+  </div>
+  <div class="sec-hd" style="margin-top:24px"><h3>精选讲座</h3><span class="more" onclick="goTo('lec-detail','两岸水墨对谈：青绿山水之美')">查看全部 ›</span></div>
+  <div class="lec-list">
+    <div class="lec-card" onclick="goTo('lec-detail','两岸水墨对谈：青绿山水之美')">
+      <div class="lec-date"><div class="day">28</div><div class="mon">APR</div></div>
+      <div class="lec-info"><h4>两岸水墨对谈：青绿山水之美</h4><p>19:00 · 线上直播</p><div class="lec-tags"><span>名家</span><span>国画</span></div></div>
+      <button class="join-btn" onclick="event.stopPropagation();goTo('lec-detail','两岸水墨对谈：青绿山水之美')">报名</button>
+    </div>
+    <div class="lec-card" onclick="goTo('lec-detail','AI 时代的儿童美育新范式')">
+      <div class="lec-date"><div class="day">05</div><div class="mon">MAY</div></div>
+      <div class="lec-info"><h4>AI 时代的儿童美育新范式</h4><p>20:00 · 线上直播</p><div class="lec-tags"><span>AI</span><span>美育</span></div></div>
+      <button class="join-btn" onclick="event.stopPropagation();goTo('lec-detail','AI 时代的儿童美育新范式')">报名</button>
+    </div>
+  </div>
+  <div class="btm-sp"></div>
+</div>
+
+<!-- ======== 课程页 ======== -->
+<div class="page" id="pg-course">
+  <div class="cat-tabs">
+    <div class="cat active" onclick="setCat(this)">全部</div>
+    <div class="cat" onclick="setCat(this)">中国画</div>
+    <div class="cat" onclick="setCat(this)">色彩</div>
+    <div class="cat" onclick="setCat(this)">素描</div>
+    <div class="cat" onclick="setCat(this)">书法</div>
+    <div class="cat" onclick="setCat(this)">赏析</div>
+    <div class="cat" onclick="setCat(this)">AI数字艺术</div>
+  </div>
+  <div class="course-list">
+    <div class="course-card" onclick="goTo('course-detail','水墨丹青 · 入门篇')">
+      <div class="cc-cov b1"></div>
+      <div class="cc-info"><div><h4>水墨丹青 · 入门篇</h4><div class="cc-desc">从笔墨纸砚到青绿山水，走进中国传统绘画世界。</div></div><div class="cc-meta"><span class="cc-lv">三年级</span><div class="prog"><div class="prog-in" style="width:65%"></div></div><span class="cc-lv">65%</span></div></div>
+    </div>
+    <div class="course-card" onclick="goTo('course-detail','色彩启蒙创意课')">
+      <div class="cc-cov b2"></div>
+      <div class="cc-info"><div><h4>色彩启蒙创意课</h4><div class="cc-desc">用色彩讲故事，点亮孩子的艺术想象力。</div></div><div class="cc-meta"><span class="cc-lv">一年级</span><div class="prog"><div class="prog-in" style="width:40%"></div></div><span class="cc-lv">40%</span></div></div>
+    </div>
+    <div class="course-card" onclick="goTo('course-detail','翰墨书香 · 书法艺术')">
+      <div class="cc-cov b3"></div>
+      <div class="cc-info"><div><h4>翰墨书香 · 书法艺术</h4><div class="cc-desc">从楷书到行书，感受中华文字之美。</div></div><div class="cc-meta"><span class="cc-lv">五年级</span><div class="prog"><div class="prog-in" style="width:88%"></div></div><span class="cc-lv">88%</span></div></div>
+    </div>
+    <div class="course-card" onclick="goTo('course-detail','青花瓷美学探秘')">
+      <div class="cc-cov b4"></div>
+      <div class="cc-info"><div><h4>青花瓷美学探秘</h4><div class="cc-desc">探索两岸共同的瓷器文化，用AI设计专属青花纹样。</div></div><div class="cc-meta"><span class="cc-lv">六年级</span><div class="prog"><div class="prog-in" style="width:20%"></div></div><span class="cc-lv">20%</span></div></div>
+    </div>
+    <div class="course-card" onclick="goTo('course-detail','创意素描训练营')">
+      <div class="cc-cov b5"></div>
+      <div class="cc-info"><div><h4>创意素描训练营</h4><div class="cc-desc">基础构图、明暗关系与创意表达全面训练。</div></div><div class="cc-meta"><span class="cc-lv">四年级</span><div class="prog"><div class="prog-in" style="width:55%"></div></div><span class="cc-lv">55%</span></div></div>
+    </div>
+  </div>
+  <div class="btm-sp"></div>
+</div>
+
+<!-- ======== AI创作页 ======== -->
+<div class="page" id="pg-create">
+  <div class="create-hd"><h2>AI 美术创作</h2><p>文字 / 草图 / 语音，三步生成你的艺术作品</p></div>
+  <div class="sec-hd"><h3>选择风格</h3><span class="more">全部 20+ ›</span></div>
+  <div class="style-grid">
+    <div class="style-c sc1" onclick="selStyle(this)"><span>✓ 青花瓷</span></div>
+    <div class="style-c sc2" onclick="selStyle(this)"><span>水墨写意</span></div>
+    <div class="style-c sc3" onclick="selStyle(this)"><span>青绿山水</span></div>
+    <div class="style-c sc4" onclick="selStyle(this)"><span>童趣绘本</span></div>
+    <div class="style-c sc5" onclick="selStyle(this)"><span>工笔重彩</span></div>
+    <div class="style-c sc6" onclick="selStyle(this)"><span>赛博水墨</span></div>
+  </div>
+  <div class="prompt-box">
+    <textarea id="promptTxt" placeholder="描述你想画的作品，比如：一只在竹林里打滚的熊猫…"></textarea>
+    <div class="prompt-acts">
+      <div class="prompt-tools"><span title="上传图片">📷</span><span title="草图">🖌️</span><span title="语音">🎤</span></div>
+      <button class="gen-btn" id="genBtn" onclick="doGenerate()">✨ 生成作品</button>
+    </div>
+  </div>
+  <div class="sec-hd"><h3>我的作品</h3><span class="more" onclick="goTo('submit','作品提交与点评')">提交作业 ›</span></div>
+  <div class="works-grid">
+    <div class="work-c wc1" onclick="goTo('work-detail','青花韵味')"><span class="w-score">⭐ 95</span><span class="w-label">青花韵味</span></div>
+    <div class="work-c wc2" onclick="goTo('work-detail','童趣绘本')"><span class="w-score">⭐ 88</span><span class="w-label">童趣绘本</span></div>
+    <div class="work-c wc3" onclick="goTo('work-detail','青绿山水')"><span class="w-score">⭐ 92</span><span class="w-label">青绿山水</span></div>
+    <div class="work-c wc4" onclick="goTo('work-detail','水墨竹林')"><span class="w-score">⭐ 90</span><span class="w-label">水墨竹林</span></div>
+  </div>
+  <div class="btm-sp"></div>
+</div>
+
+<!-- ======== 学情页 ======== -->
+<div class="page" id="pg-stats">
+  <div class="stats-hd"><h2>学情分析</h2><p>本周你已坚持学习 5 天，继续加油！</p></div>
+  <div class="stat-row">
+    <div class="stat-c"><div class="n">46</div><div class="l">今日分钟</div></div>
+    <div class="stat-c"><div class="n">12</div><div class="l">完成课时</div></div>
+    <div class="stat-c"><div class="n">8</div><div class="l">AI 作品</div></div>
+  </div>
+  <div class="chart-c">
+    <h4>📈 本周学习时长（分钟）</h4>
+    <div class="bars">
+      <div class="bar" style="height:40%" data-d="一"></div>
+      <div class="bar" style="height:65%" data-d="二"></div>
+      <div class="bar" style="height:50%" data-d="三"></div>
+      <div class="bar" style="height:80%" data-d="四"></div>
+      <div class="bar" style="height:70%" data-d="五"></div>
+      <div class="bar" style="height:90%" data-d="六"></div>
+      <div class="bar" style="height:55%" data-d="日"></div>
+    </div>
+  </div>
+  <div class="medal-c" onclick="goTo('medals','我的勋章')">
+    <div class="medal-ic">🏅</div>
+    <div class="medal-info"><h4>恭喜获得「水墨小达人」勋章</h4><p>已完成《水墨丹青》全部 24 课时</p></div>
+  </div>
+  <div class="know-c">
+    <h4>🗺️ 知识点掌握情况</h4>
+    <div class="k-row"><span class="kn">线条与笔触</span><div class="k-bar"><div class="k-fill" style="width:92%"></div></div></div>
+    <div class="k-row"><span class="kn">构图章法</span><div class="k-bar"><div class="k-fill" style="width:78%"></div></div></div>
+    <div class="k-row"><span class="kn">青花纹样</span><div class="k-bar"><div class="k-fill" style="width:66%"></div></div></div>
+    <div class="k-row"><span class="kn">传统技法</span><div class="k-bar"><div class="k-fill" style="width:54%"></div></div></div>
+    <div class="k-row"><span class="kn">作品赏析</span><div class="k-bar"><div class="k-fill" style="width:82%"></div></div></div>
+  </div>
+  <div class="btm-sp"></div>
+</div>
+
+<!-- ======== 我的页 ======== -->
+<div class="page" id="pg-mine">
+  <div class="profile-hd">
+    <div class="profile-top">
+      <div class="avatar">👧</div>
+      <div class="profile-info"><h3>小艺同学</h3><p>三年级 · 福建</p><div class="p-tags"><span>Lv.6</span><span>🏅 8枚勋章</span></div></div>
+    </div>
+    <div class="p-stats">
+      <div class="it"><div class="n">24</div><div class="l">课程</div></div>
+      <div class="it"><div class="n">18</div><div class="l">作品</div></div>
+      <div class="it"><div class="n">320</div><div class="l">积分</div></div>
+    </div>
+  </div>
+  <div class="menu-c">
+    <div class="menu-row" onclick="goTo('course-detail','水墨丹青 · 入门篇')"><div class="menu-ic">📚</div><span class="lb">我学习的课程</span><span class="vl">4门进行中</span></div>
+    <div class="menu-row" onclick="goTo('submit','作品提交与点评')"><div class="menu-ic">📤</div><span class="lb">作品提交</span><span class="vl">2待提交</span></div>
+    <div class="menu-row" onclick="goTo('medals','我的勋章')"><div class="menu-ic">🏅</div><span class="lb">我的勋章</span><span class="vl">8/24</span></div>
+    <div class="menu-row" onclick="goTo('plan','定制学习计划')"><div class="menu-ic">📅</div><span class="lb">学习计划</span><span class="vl">今日3项</span></div>
+  </div>
+  <div class="menu-c">
+    <div class="menu-row" onclick="goTo('wrong-book','AI 错题本')"><div class="menu-ic">📷</div><span class="lb">AI 错题本</span><span class="vl">12题待复习</span></div>
+    <div class="menu-row" onclick="goTo('poem','AI 古诗词')"><div class="menu-ic">📜</div><span class="lb">AI 古诗词</span></div>
+    <div class="menu-row" onclick="goTo('feedback','问题反馈')"><div class="menu-ic">💬</div><span class="lb">问题反馈</span><span class="vl">1条回复</span></div>
+    <div class="menu-row" onclick="goTo('settings','设置')"><div class="menu-ic">⚙️</div><span class="lb">设置</span></div>
+  </div>
+  <div class="btm-sp"></div>
+</div>
+
+<!-- ======== 课程详情 ======== -->
+<div class="page" id="pg-course-detail">
+  <div class="cd-hero">
+    <div class="cd-cover" id="cdCover">水墨丹青</div>
+    <div class="cd-info">
+      <h2 id="cdTitle">水墨丹青 · 入门篇</h2>
+      <div class="cd-sub">三年级 · 24课时 · 已学65%</div>
+      <div class="cd-tags"><span>AI伴学</span><span>国画基础</span><span>青绿山水</span></div>
+    </div>
+  </div>
+  <div class="sec-hd"><h3>AI 伴学服务</h3></div>
+  <div class="svc-list">
+    <div class="svc-item" onclick="goTo('chat','AI 实时答疑')"><div class="svc-ic">💬</div><div class="svc-info"><h5>AI 实时答疑</h5><p>随时提问，基于美育知识库即时解答</p></div><span class="svc-btn">进入</span></div>
+    <div class="svc-item" onclick="goTo('chat','AI 讲书助手')"><div class="svc-ic">📖</div><div class="svc-info"><h5>AI 导读讲书</h5><p>重点章节讲解，辅助理解技法</p></div><span class="svc-btn">体验</span></div>
+    <div class="svc-item" onclick="goTo('chat','知识图谱导航')"><div class="svc-ic">🗺️</div><div class="svc-info"><h5>知识图谱</h5><p>系统掌握构图、线条、色彩关系</p></div><span class="svc-btn">查看</span></div>
+    <div class="svc-item" onclick="goTo('submit','作品提交与点评')"><div class="svc-ic">📤</div><div class="svc-info"><h5>作业提交</h5><p>提交作品获取老师点评与AI评分</p></div><span class="svc-btn">提交</span></div>
+  </div>
+  <div class="graph-c">
+    <h4>🗺️ 知识图谱</h4>
+    <div class="graph-wrap">
+      <div class="gn ct">水墨<br>丹青</div>
+      <div class="gn br n1" onclick="goTo('chat','线条技法详解')">线条</div>
+      <div class="gn br n2" onclick="goTo('chat','构图方法详解')">构图</div>
+      <div class="gn br n3" onclick="goTo('chat','墨色运用详解')">墨色</div>
+      <div class="gn br n4" onclick="goTo('chat','意境表达详解')">意境</div>
+      <div class="gn br n5" onclick="goTo('chat','山水画法详解')">山水</div>
+      <div class="gn br n6" onclick="goTo('chat','花鸟画法详解')">花鸟</div>
+    </div>
+  </div>
+  <div class="ch-list">
+    <h4>📋 课程目录</h4>
+    <div class="ch-item" onclick="goTo('chat','第一讲：笔墨入门')"><div class="ch-num done">1</div><div class="ch-body"><h5>第一讲：笔墨入门</h5><p>毛笔选择 · 墨的浓淡 · 基础运笔</p></div><span class="ch-st done">✓</span></div>
+    <div class="ch-item" onclick="goTo('chat','第二讲：线条训练')"><div class="ch-num done">2</div><div class="ch-body"><h5>第二讲：线条训练</h5><p>中锋 · 侧锋 · 逆锋技法</p></div><span class="ch-st done">✓</span></div>
+    <div class="ch-item" onclick="goTo('chat','第三讲：山石画法')"><div class="ch-num">3</div><div class="ch-body"><h5>第三讲：山石画法</h5><p>披麻皴 · 斧劈皴 · 雨点皴</p></div><span class="ch-st">▶</span></div>
+    <div class="ch-item"><div class="ch-num">4</div><div class="ch-body"><h5>第四讲：树木画法</h5><p>松树 · 柳树 · 竹子的表现手法</p></div><span class="ch-st">🔒</span></div>
+    <div class="ch-item"><div class="ch-num">5</div><div class="ch-body"><h5>第五讲：青绿设色</h5><p>石青 · 石绿 · 赭石的运用</p></div><span class="ch-st">🔒</span></div>
+  </div>
+  <div class="btm-act">
+    <div class="ic-btn">❤️</div>
+    <div class="ic-btn" onclick="goTo('chat','AI 实时答疑')">💬</div>
+    <button class="prim-btn" onclick="goTo('chat','第三讲：山石画法')">继续学习</button>
+  </div>
+  <div class="btm-sp"></div>
+</div>
+
+<!-- ======== AI 对话 ======== -->
+<div class="page" id="pg-chat">
+  <div class="chat-wrap" id="chatWrap">
+    <div class="chat-tip">AI 美育助手 · 基于权威知识库</div>
+    <div class="msg ai">
+      <div class="msg-av ai">AI</div>
+      <div class="bubble">你好！我是你的美育助手，请随时提问。<div class="bubble-ref"><strong>知识库：</strong>《中国画基础技法》《美育课程标准》</div></div>
+    </div>
+    <div class="quick-qs">
+      <div class="qq" onclick="sendQ(this)">什么是留白？</div>
+      <div class="qq" onclick="sendQ(this)">青绿山水如何上色？</div>
+      <div class="qq" onclick="sendQ(this)">构图有哪些方法？</div>
+      <div class="qq" onclick="sendQ(this)">帮我生成一幅画</div>
+    </div>
+  </div>
+  <div class="chat-bar">
+    <div class="tb">🎤</div>
+    <input id="chatInput" placeholder="输入问题…" onkeydown="if(event.key==='Enter')sendMsg()"/>
+    <div class="chat-send" onclick="sendMsg()">➤</div>
+  </div>
+</div>
+
+<!-- ======== 作品提交 ======== -->
+<div class="page" id="pg-submit">
+  <div class="sub-card">
+    <h4>📤 提交新作品</h4>
+    <div class="upload-a filled"><div class="up-ic">🖼️</div><p>已上传作品</p></div>
+    <div class="form-row"><label>作品名称</label><input value="青绿山水习作"/></div>
+    <div class="form-row"><label>所属课程</label><select><option>水墨丹青 · 入门篇</option><option>色彩启蒙创意课</option><option>青花瓷美学探秘</option></select></div>
+    <div class="form-row"><label>创作说明</label><textarea>尝试表现远山与云雾的层次关系，运用了披麻皴技法。</textarea></div>
+  </div>
+  <button class="full-btn" id="submitBtn" onclick="doSubmit()">提交给老师点评</button>
+  <div class="sec-hd"><h3>老师点评</h3></div>
+  <div class="review-c">
+    <div class="review-hd"><h4>《青绿山水习作》</h4><div class="score-big">92</div></div>
+    <div class="score-dims">
+      <div class="dim"><div class="dl">构图</div><div class="dv">30</div></div>
+      <div class="dim"><div class="dl">用墨</div><div class="dv">31</div></div>
+      <div class="dim"><div class="dl">意境</div><div class="dv">31</div></div>
+    </div>
+    <div class="t-comment">
+      <div class="t-av">师</div>
+      <div class="t-txt"><h5>王老师 <span class="tm">今天 14:30</span></h5><p>构图稳健，远山层次感强，用墨自然流畅。建议远景与近景的色彩对比可再加强，留白处理也很有意境感。继续保持！</p></div>
+    </div>
+  </div>
+  <div class="sec-hd"><h3>历史提交</h3></div>
+  <div class="hist-list">
+    <div class="hist-item" onclick="goTo('work-detail','竹林晨雾')"><div class="hist-cov"></div><div class="hist-info"><h5>《竹林晨雾》</h5><p>提交于 4月18日</p></div><span class="hist-st pass">已点评</span></div>
+    <div class="hist-item" onclick="goTo('work-detail','梅花三弄')"><div class="hist-cov" style="background:linear-gradient(135deg,#312E81,var(--d))"></div><div class="hist-info"><h5>《梅花三弄》</h5><p>提交于 4月10日</p></div><span class="hist-st pass">已点评</span></div>
+    <div class="hist-item"><div class="hist-cov" style="background:linear-gradient(135deg,#075985,var(--m))"></div><div class="hist-info"><h5>《荷塘月色》</h5><p>提交于 4月21日</p></div><span class="hist-st pend">待点评</span></div>
+  </div>
+  <div class="btm-sp"></div>
+</div>
+
+<!-- ======== 讲座详情 ======== -->
+<div class="page" id="pg-lec-detail">
+  <div class="lec-hero">
+    <span class="live-tag">直播预告</span>
+    <h2 id="lecTitle">两岸水墨对谈：青绿山水之美</h2>
+    <div class="lec-meta"><span>📅 4月28日</span><span>⏰ 19:00</span><span>🌐 线上直播</span><span>👥 已报 156 人</span></div>
+  </div>
+  <div class="speaker-c">
+    <div class="sp-av">🎓</div>
+    <div class="sp-info">
+      <h4>林教授 <span class="v-badge">名家</span></h4>
+      <div class="sp-title">两岸美术研究学者 · 福建师范大学</div>
+      <div class="bio">长期从事中国画与美育研究，著有《青绿山水技法》《两岸艺术交流史》，致力于推动两岸艺术教育交流。</div>
+    </div>
+  </div>
+  <div class="detail-c">
+    <h4>讲座简介</h4>
+    <p>本次讲座从历史渊源、技法解析与当代美育三个维度，深入探讨青绿山水的艺术价值，并结合 AI 辅助创作工具，帮助中小学生感受传统艺术的魅力。</p>
+  </div>
+  <div class="detail-c">
+    <h4>讲座议程</h4>
+    <div class="agenda">
+      <div class="ag-item"><div class="ag-time">19:00</div><div class="ag-body"><h5>青绿山水的历史溯源</h5><p>从隋唐到宋元的演变脉络</p></div></div>
+      <div class="ag-item"><div class="ag-time">19:30</div><div class="ag-body"><h5>技法精讲：石青石绿的运用</h5><p>现场演示设色技巧与层次叠加</p></div></div>
+      <div class="ag-item"><div class="ag-time">20:00</div><div class="ag-body"><h5>AI 辅助创作体验</h5><p>感受科技与传统艺术的融合</p></div></div>
+      <div class="ag-item"><div class="ag-time">20:30</div><div class="ag-body"><h5>互动问答</h5><p>与名家面对面交流学习困惑</p></div></div>
+    </div>
+  </div>
+  <div class="reg-c">
+    <h4>📝 立即报名</h4>
+    <div class="form-row"><label>姓名</label><input placeholder="请输入姓名"/></div>
+    <div class="form-row"><label>手机号</label><input placeholder="请输入手机号" type="tel"/></div>
+    <div class="form-row"><label>学生年级</label><select><option>一年级</option><option>二年级</option><option>三年级</option><option>四年级</option><option>五年级</option><option>六年级</option></select></div>
+    <div class="slot-row"><span>剩余名额 <span class="sn" id="slotNum">44</span> 人</span><div class="slot-prog"><div class="slot-bar" id="slotBar"></div></div><span>已报 78%</span></div>
+  </div>
+  <button class="full-btn" id="regBtn" onclick="doRegister()">确认报名</button>
+  <div class="btm-sp"></div>
+</div>
+
+<!-- ======== 作品详情 ======== -->
+<div class="page" id="pg-work-detail">
+  <div class="work-hero">
+    <span class="work-hero-bg" id="wdBg">山</span>
+    <span class="work-hero-icon">🏔️</span>
+  </div>
+  ...
+  <div class="review-c">
+    <div class="review-hd"><h4 id="wdTitle">《青花韵味》</h4><div class="score-big">95</div></div>
+    <div class="score-dims">
+      <div class="dim"><div class="dl">构图</div><div class="dv">32</div></div>
+      <div class="dim"><div class="dl">用色</div><div class="dv">32</div></div>
+      <div class="dim"><div class="dl">创意</div><div class="dv">31</div></div>
+    </div>
+    <div class="t-comment">
+      <div class="t-av">师</div>
+      <div class="t-txt"><h5>李老师 <span class="tm">4月19日</span></h5><p>青花纹样与山水意境融合得恰到好处，色彩层次丰富，构图大气。展现了很强的传统文化理解力，非常优秀！</p></div>
+    </div>
+  </div>
+  <div class="sub-card">
+    <h4>🤖 AI 评分解析</h4>
+    <div class="k-row"><span class="kn">传统元素运用</span><div class="k-bar"><div class="k-fill" style="width:96%"></div></div></div>
+    <div class="k-row"><span class="kn">色彩和谐度</span><div class="k-bar"><div class="k-fill" style="width:92%"></div></div></div>
+    <div class="k-row"><span class="kn">构图完整性</span><div class="k-bar"><div class="k-fill" style="width:90%"></div></div></div>
+    <div class="k-row"><span class="kn">创意表达</span><div class="k-bar"><div class="k-fill" style="width:88%"></div></div></div>
+  </div>
+  <div class="share-row">
+    <button class="prim-btn" onclick="goTo('submit','作品提交与点评')">重新提交</button>
+    <button class="share-btn">分享作品</button>
+  </div>
+  <div class="btm-sp"></div>
+</div>
+
+<!-- ======== 勋章页 ======== -->
+<div class="page" id="pg-medals">
+  <div style="margin:0 20px 20px;background:linear-gradient(135deg,var(--d),var(--m));border-radius:20px;padding:20px;color:#fff;text-align:center;position:relative;overflow:hidden;">
+    <div style="font-size:48px;margin-bottom:8px;">🏅</div>
+    <div style="font-size:22px;font-weight:700;font-family:'STKaiti',serif;letter-spacing:2px;">我的勋章</div>
+    <div style="font-size:13px;opacity:.85;margin-top:4px;">已获得 8 枚 · 共 24 枚</div>
+    <div style="position:absolute;right:-10px;bottom:-30px;font-size:130px;font-family:'STKaiti',serif;color:rgba(255,255,255,.08);">勳</div>
+  </div>
+  <div class="medal-grid">
+    <div class="medal-item" onclick="goTo('chat','初学乍练勋章详情')"><div class="mi">🎨</div><h5>初学乍练</h5><p>完成第一节课</p></div>
+    <div class="medal-item" onclick="goTo('chat','线条大师勋章详情')"><div class="mi">✏️</div><h5>线条大师</h5><p>完成线条训练</p></div>
+    <div class="medal-item" onclick="goTo('chat','水墨小达人勋章详情')"><div class="mi">🖌️</div><h5>水墨小达人</h5><p>完成水墨丹青</p></div>
+    <div class="medal-item" onclick="goTo('chat','博览群书勋章详情')"><div class="mi">📖</div><h5>博览群书</h5><p>阅读10本课程</p></div>
+    <div class="medal-item" onclick="goTo('chat','创作之星勋章详情')"><div class="mi">🏆</div><h5>创作之星</h5><p>提交10件作品</p></div>
+    <div class="medal-item" onclick="goTo('chat','好问宝宝勋章详情')"><div class="mi">💬</div><h5>好问宝宝</h5><p>提问50次</p></div>
+    <div class="medal-item" onclick="goTo('chat','坚持不懈勋章详情')"><div class="mi">⏰</div><h5>坚持不懈</h5><p>连续学习7天</p></div>
+    <div class="medal-item" onclick="goTo('chat','优秀学员勋章详情')"><div class="mi">⭐</div><h5>优秀学员</h5><p>平均分超90分</p></div>
+    <div class="medal-item locked"><div class="mi">🔒</div><h5>书法达人</h5><p>完成书法课程</p></div>
+    <div class="medal-item locked"><div class="mi">🔒</div><h5>青花传人</h5><p>完成青花瓷课程</p></div>
+    <div class="medal-item locked"><div class="mi">🔒</div><h5>讲座达人</h5><p>参加5次讲座</p></div>
+    <div class="medal-item locked"><div class="mi">🔒</div><h5>全能艺术家</h5><p>完成全部课程</p></div>
+  </div>
+  <div class="btm-sp"></div>
+</div>
+
+<!-- ======== 错题本 ======== -->
+<div class="page" id="pg-wrong-book">
+  <div style="margin:0 20px 16px;background:linear-gradient(135deg,var(--d),var(--m));border-radius:18px;padding:18px;color:#fff;display:flex;justify-content:space-between;align-items:center;">
+    <div><div style="font-size:18px;font-weight:700;font-family:'STKaiti',serif;">AI 错题本</div><div style="font-size:12px;opacity:.85;margin-top:4px;">共 12 题待复习</div></div>
+    <div style="font-size:40px;opacity:.2;font-family:'STKaiti',serif;">錯</div>
+  </div>
+  <div class="wrong-list">
+    <div class="wrong-item" onclick="goTo('chat','冷暖色调错题解析')">
+      <div class="wi-hd"><span class="wi-tag">色彩理论</span><span style="font-size:11px;color:var(--light)">4月18日</span></div>
+      <h5>以下哪种颜色属于冷色调？</h5>
+      <div class="wi-ans">你的答案：<span style="color:var(--red)">黄色</span> · 正确答案：<span style="color:var(--jade)">蓝色</span></div>
+      <div class="wi-ft">
+        <div class="wi-btn" onclick="event.stopPropagation();goTo('chat','冷暖色调错题解析')">AI 解析</div>
+        <div class="wi-btn" onclick="event.stopPropagation();this.textContent='✓ 已掌握';this.style.color='var(--jade)'">标记掌握</div>
+      </div>
+    </div>
+    <div class="wrong-item" onclick="goTo('chat','三角形构图错题解析')">
+      <div class="wi-hd"><span class="wi-tag">构图方法</span><span style="font-size:11px;color:var(--light)">4月16日</span></div>
+      <h5>三角形构图的主要特点是什么？</h5>
+      <div class="wi-ans">你的答案：<span style="color:var(--red)">动感强烈</span> · 正确答案：<span style="color:var(--jade)">稳定平衡</span></div>
+      <div class="wi-ft">
+        <div class="wi-btn" onclick="event.stopPropagation();goTo('chat','三角形构图错题解析')">AI 解析</div>
+        <div class="wi-btn" onclick="event.stopPropagation();this.textContent='✓ 已掌握';this.style.color='var(--jade)'">标记掌握</div>
+      </div>
+    </div>
+    <div class="wrong-item" onclick="goTo('chat','披麻皴错题解析')">
+      <div class="wi-hd"><span class="wi-tag">国画技法</span><span style="font-size:11px;color:var(--light)">4月14日</span></div>
+      <h5>披麻皴主要用于表现哪种山石质感？</h5>
+      <div class="wi-ans">你的答案：<span style="color:var(--red)">坚硬岩石</span> · 正确答案：<span style="color:var(--jade)">土质山丘</span></div>
+      <div class="wi-ft">
+        <div class="wi-btn" onclick="event.stopPropagation();goTo('chat','披麻皴错题解析')">AI 解析</div>
+        <div class="wi-btn" onclick="event.stopPropagation();this.textContent='✓ 已掌握';this.style.color='var(--jade)'">标记掌握</div>
+      </div>
+    </div>
+  </div>
+  <div class="btm-sp"></div>
+</div>
+
+<!-- ======== 学习计划 ======== -->
+<div class="page" id="pg-plan">
+  <div class="plan-c">
+    <h4>📅 本周学习计划</h4>
+    <div class="plan-week">
+      <div class="plan-day"><div class="pd">一</div><div class="pn done">✓</div></div>
+      <div class="plan-day"><div class="pd">二</div><div class="pn done">✓</div></div>
+      <div class="plan-day"><div class="pd">三</div><div class="pn done">✓</div></div>
+      <div class="plan-day"><div class="pd">四</div><div class="pn today">今</div></div>
+      <div class="plan-day"><div class="pd">五</div><div class="pn">5</div></div>
+      <div class="plan-day"><div class="pd">六</div><div class="pn">6</div></div>
+      <div class="plan-day"><div class="pd">日</div><div class="pn">7</div></div>
+    </div>
+    <div class="plan-item" onclick="goTo('chat','第三讲：山石画法')">
+      <div class="plan-time">09:00</div>
+      <div class="plan-body"><h5>第三讲：山石画法</h5><p>水墨丹青 · 预计30分钟</p></div>
+      <div class="plan-done">▶</div>
+    </div>
+    <div class="plan-item" onclick="goTo('chat','色彩练习：冷暖对比')">
+      <div class="plan-time">14:00</div>
+      <div class="plan-body"><h5>色彩练习：冷暖对比</h5><p>色彩启蒙 · 预计20分钟</p></div>
+      <div class="plan-done">▶</div>
+    </div>
+    <div class="plan-item" onclick="goTo('lec-detail','两岸水墨对谈：青绿山水之美')">
+      <div class="plan-time">19:00</div>
+      <div class="plan-body"><h5>两岸水墨对谈讲座</h5><p>精选讲座 · 直播60分钟</p></div>
+      <div class="plan-done">📺</div>
+    </div>
+  </div>
+  <div class="sub-card">
+    <h4>🤖 AI 个性化建议</h4>
+    <p style="font-size:13px;color:var(--mid);line-height:1.8;">根据你的学习情况，建议：<br>① 加强<strong style="color:var(--d)">色彩理论</strong>练习，错题率较高<br>② 每天保持 <strong style="color:var(--d)">40分钟</strong> 以上学习时长<br>③ 本周完成<strong style="color:var(--d)">山石画法</strong>章节，进度良好</p>
+  </div>
+  <button class="full-btn" onclick="this.textContent='✅ 计划已更新！';this.style.background='linear-gradient(135deg,#059669,#10B981)'">重新生成计划</button>
+  <div class="btm-sp"></div>
+</div>
+
+<!-- ======== AI 古诗词 ======== -->
+<div class="page" id="pg-poem">
+  <div class="poem-card">
+    <h3>题西林壁</h3>
+    <div class="author">苏轼 · 宋代</div>
+    <div class="lines">横看成岭侧成峰，<br>远近高低各不同。<br>不识庐山真面目，<br>只缘身在此山中。</div>
+  </div>
+  <div class="poem-actions">
+    <div class="poem-btn active">📖 赏析</div>
+    <div class="poem-btn" onclick="goTo('chat','古诗词朗读讲解')">🔊 朗读</div>
+    <div class="poem-btn" onclick="switchTab('create')">🎨 配画</div>
+  </div>
+  <div class="poem-explain">
+    <h4>📝 AI 赏析</h4>
+    <p>此诗借庐山千变万化阐发深刻哲理：人们所处位置不同，看问题的出发点不同，对客观事物的认识难免片面。诗中"横看"与"侧看"恰似绘画中的不同视角，与美术构图中的透视原理异曲同工。</p>
+  </div>
+  <div class="poem-explain">
+    <h4>🎨 与美术的关联</h4>
+    <p>诗中描绘的庐山景象与中国山水画构图理念高度契合。"远近高低"对应山水画中的"三远法"——平远、深远、高远，是学习山水画构图的绝佳诗意注解。</p>
+  </div>
+  <div class="btm-sp"></div>
+</div>
+
+<!-- ======== 问题反馈 ======== -->
+<div class="page" id="pg-feedback">
+  <div class="sub-card">
+    <h4>📝 新增反馈</h4>
+    <div class="form-row"><label>问题描述</label><textarea placeholder="请描述你遇到的问题…"></textarea></div>
+    <div class="form-row"><label>联系电话</label><input placeholder="请输入手机号" type="tel"/></div>
+  </div>
+  <button class="full-btn" onclick="this.textContent='✅ 反馈已提交，我们会尽快处理！';this.style.background='linear-gradient(135deg,#059669,#10B981)'">提交反馈</button>
+  <div class="sec-hd"><h3>历史反馈</h3></div>
+  <div class="fb-list">
+    <div class="fb-item">
+      <div class="fb-hd"><h5>视频无法播放</h5><span class="fb-st replied">已回复</span></div>
+      <p>第三讲的视频在 iOS 设备上无法正常播放，显示黑屏。</p>
+      <div class="fb-reply">您好，该问题已修复，请更新至最新版本后重试。感谢您的反馈！</div>
+    </div>
+    <div class="fb-item">
+      <div class="fb-hd"><h5>AI 答疑响应慢</h5><span class="fb-st pending">处理中</span></div>
+      <p>下午高峰期 AI 答疑回复很慢，等待超过30秒。</p>
+    </div>
+  </div>
+  <div class="btm-sp"></div>
+</div>
+
+<!-- ======== 设置 ======== -->
+<div class="page" id="pg-settings">
+  <div class="setting-c">
+    <div class="setting-row"><div class="sr-ic">👤</div><span class="sr-lb">个人信息</span><span class="sr-val">小艺同学</span></div>
+    <div class="setting-row"><div class="sr-ic">📱</div><span class="sr-lb">绑定手机</span><span class="sr-val">138****8888</span></div>
+    <div class="setting-row"><div class="sr-ic">🔔</div><span class="sr-lb">消息通知</span><div class="toggle" onclick="this.classList.toggle('off')"></div></div>
+    <div class="setting-row"><div class="sr-ic">🌙</div><span class="sr-lb">深色模式</span><div class="toggle off" onclick="this.classList.toggle('off')"></div></div>
+  </div>
+  <div class="setting-c">
+    <div class="setting-row"><div class="sr-ic">🔒</div><span class="sr-lb">隐私设置</span></div>
+    <div class="setting-row"><div class="sr-ic">📋</div><span class="sr-lb">用户协议</span></div>
+    <div class="setting-row"><div class="sr-ic">ℹ️</div><span class="sr-lb">关于我们</span><span class="sr-val">v1.0.0</span></div>
+  </div>
+  <button class="full-btn" style="margin-top:8px;background:linear-gradient(135deg,#94A3B8,#64748B)" onclick="this.textContent='已退出登录 ✓'">退出登录</button>
+  <div class="btm-sp"></div>
+</div>
+
+<!-- ======== 通知中心 ======== -->
+<div class="page" id="pg-notif">
+  <div class="notif-list">
+    <div class="notif-item" onclick="goTo('lec-detail','两岸水墨对谈：青绿山水之美')">
+      <div class="notif-ic">📅</div>
+      <div class="notif-body"><h5>讲座提醒</h5><p>「两岸水墨对谈」将于明天 19:00 开播，点击查看详情并报名。</p><div class="notif-time">今天 10:30</div></div>
+      <div class="notif-dot"></div>
+    </div>
+    <div class="notif-item" onclick="goTo('submit','作品提交与点评')">
+      <div class="notif-ic">🎨</div>
+      <div class="notif-body"><h5>作品点评通知</h5><p>王老师已对你的《青绿山水习作》完成点评，综合得分 92 分！</p><div class="notif-time">今天 09:15</div></div>
+      <div class="notif-dot"></div>
+    </div>
+    <div class="notif-item" onclick="goTo('medals','我的勋章')">
+      <div class="notif-ic">🏅</div>
+      <div class="notif-body"><h5>获得新勋章</h5><p>恭喜获得「水墨小达人」勋章！继续学习解锁更多成就。</p><div class="notif-time">昨天 20:00</div></div>
+    </div>
+    <div class="notif-item" onclick="goTo('course-detail','水墨丹青 · 入门篇')">
+      <div class="notif-ic">📚</div>
+      <div class="notif-body"><h5>学习提醒</h5><p>你已连续学习 7 天，今日「山石画法」章节等你来解锁！</p><div class="notif-time">昨天 08:00</div></div>
+    </div>
+    <div class="notif-item" onclick="goTo('feedback','问题反馈')">
+      <div class="notif-ic">💬</div>
+      <div class="notif-body"><h5>反馈已回复</h5><p>你提交的「视频无法播放」问题已处理，请查看回复详情。</p><div class="notif-time">3天前</div></div>
+    </div>
+  </div>
+  <div class="btm-sp"></div>
+</div>
+
+<!-- ======== 全部工具 ======== -->
+<div class="page" id="pg-tools-all">
+  <div class="all-tools">
+    <div class="tool" onclick="goTo('chat','AI 答疑助手')"><div class="tool-ic hl">💬</div><span>AI 答疑</span></div>
+    <div class="tool" onclick="goTo('wrong-book','AI 错题本')"><div class="tool-ic">📷</div><span>AI 错题本</span></div>
+    <div class="tool" onclick="goTo('plan','定制学习计划')"><div class="tool-ic">📅</div><span>学习计划</span></div>
+    <div class="tool" onclick="goTo('poem','AI 古诗词')"><div class="tool-ic">📜</div><span>AI 古诗词</span></div>
+    <div class="tool" onclick="goTo('medals','我的勋章')"><div class="tool-ic">🏅</div><span>学习勋章</span></div>
+    <div class="tool" onclick="switchTab('create')"><div class="tool-ic hl">🎨</div><span>AI 绘画</span></div>
+    <div class="tool" onclick="goTo('chat','AI 讲书助手')"><div class="tool-ic">📖</div><span>AI 讲书</span></div>
+    <div class="tool" onclick="goTo('course-detail','水墨丹青 · 入门篇')"><div class="tool-ic">🗺️</div><span>知识图谱</span></div>
+    <div class="tool" onclick="goTo('submit','作品提交与点评')"><div class="tool-ic">📤</div><span>作品提交</span></div>
+    <div class="tool" onclick="goTo('feedback','问题反馈')"><div class="tool-ic">💬</div><span>问题反馈</span></div>
+    <div class="tool" onclick="goTo('lec-detail','两岸水墨对谈：青绿山水之美')"><div class="tool-ic">🎤</div><span>精选讲座</span></div>
+    <div class="tool" onclick="switchTab('stats')"><div class="tool-ic">📊</div><span>学情分析</span></div>
+  </div>
+  <div class="btm-sp"></div>
+</div>
+
+<!-- ======== Tab 栏 ======== -->
+<div class="tab-bar" id="tabBar">
+  <div class="tab active" id="tab-home" onclick="switchTab('home')"><div class="ti">🏠</div><span>首页</span></div>
+  <div class="tab" id="tab-course" onclick="switchTab('course')"><div class="ti">📚</div><span>课程</span></div>
+  <div class="tab tab-ctr" id="tab-create" onclick="switchTab('create')"><div class="ti">🎨</div><span>创作</span></div>
+  <div class="tab" id="tab-stats" onclick="switchTab('stats')"><div class="ti">📊</div><span>学情</span></div>
+  <div class="tab" id="tab-mine" onclick="switchTab('mine')"><div class="ti">👤</div><span>我的</span></div>
+</div>
+
+</div><!-- end phone -->
+<script>
+(function(){
+  let phone, mainHd, subHd, subTitleEl;
+  let stack = [];
+
+  const REPLIES = {
+    '什么是留白？': `留白是中国画的重要表现手法，通过"空"的部分体现空间感与意境。
+
+画面中留出空白，能让观者的想象力自由延伸。
+
+📚 来源：《中国画基础技法》第三章`,
+
+    '青绿山水如何上色？': `青绿山水上色步骤：
+
+① 用墨线勾勒轮廓
+② 用赭石打底，薄薄渲染山体
+③ 用石绿分层叠染
+④ 用石青点苔，提亮山顶
+⑤ 用白粉提亮云雾部分
+
+关键是"薄中见厚"。
+
+📚 来源：《青绿山水技法》`,
+
+    '构图有哪些方法？': `常见构图方法：
+
+① 三角形构图——稳定大气
+② S形构图——动感流畅
+③ 对角线构图——有张力
+④ 三分法构图——主体突出
+⑤ 留白构图——意境深远
+
+中国画特有"三远法"：平远、深远、高远。
+
+📚 来源：《美育课程标准》`,
+
+    '帮我生成一幅画': `好的！正在为你生成一幅青花瓷风格的山水画……
+
+已融合：青花纹样 + 山水意境 + 传统留白技法
+
+🎨 生成完成！作品已保存到「我的作品」中。`,
+
+    '第一讲：笔墨入门': `欢迎来到第一讲！
+
+本节课你将学习：
+① 毛笔的种类与选择
+② 墨的浓淡干湿控制
+③ 基础运笔方法：中锋、侧锋
+
+📚 来源：《水墨丹青入门》第一章`,
+
+    '第二讲：线条训练': `第二讲线条训练要点：
+
+中锋——线条圆润有力
+侧锋——线条有飞白感
+逆锋——线条苍劲老辣
+
+建议每天练习15分钟。
+
+📚 来源：《水墨丹青入门》第二章`,
+
+    '第三讲：山石画法': `第三讲山石画法核心内容：
+
+披麻皴——表现土质山丘
+斧劈皴——表现坚硬岩石
+雨点皴——表现粗糙石面
+
+你目前学习进度65%，继续加油！
+
+📚 来源：《水墨丹青入门》第三章`,
+
+    'AI 答疑助手': `你好！我是你的美育答疑助手。
+
+你可以问我：
+• 技法的具体步骤
+• 作品欣赏与分析
+• 练习建议与学习方法
+
+请随时提问！`,
+
+    'AI 讲书助手': `你好！我是 AI 讲书助手。
+
+当前为你讲解《水墨丹青入门》第三章——山石画法。
+
+要我详细讲解某个知识点吗？`,
+
+    'AI 实时答疑': `你好！我已准备好为你解答本课程的所有问题。`,
+
+    '知识图谱导航': `知识图谱导航已开启！
+
+《水墨丹青》知识图谱节点：
+
+🔵 线条 → 中锋、侧锋、逆锋
+🔵 构图 → 三远法、留白
+🔵 墨色 → 浓淡干湿
+🔵 意境 → 气韵、情景交融
+🔵 山水 → 披麻皴、斧劈皴
+🔵 花鸟 → 工笔、写意`,
+
+    '线条技法详解': `线条是中国画的骨架！
+
+中锋：线条圆润饱满
+侧锋：线条有宽有窄
+逆锋：线条苍劲有力
+散锋：表现粗糙质感
+
+📚 来源：《中国画线条技法》`,
+
+    '构图方法详解': `中国画构图讲究"经营位置"！
+
+三远法：
+• 平远：表现辽阔
+• 深远：表现深邃
+• 高远：表现雄伟
+
+📚 来源：《美育课程标准》`,
+
+    '墨色运用详解': `墨分五色是中国画的精髓！
+
+焦墨、浓墨、重墨、淡墨、清墨
+
+📚 来源：《水墨丹青入门》`,
+
+    '意境表达详解': `意境 = 意（情感）+ 境（景物）
+
+创造意境的方法：
+① 留白 ② 诗意 ③ 气韵 ④ 情景交融
+
+📚 来源：《中国画美学》`,
+
+    '山水画法详解': `山水画基本步骤：
+① 起稿 ② 皴法 ③ 渲染
+④ 点苔 ⑤ 设色 ⑥ 题款
+
+📚 来源：《青绿山水技法》`,
+
+    '花鸟画法详解': `花鸟画分工笔和写意两大类。
+
+工笔：线条精细，色彩浓艳
+写意：笔墨简练，神韵为主`,
+
+    '冷暖色调错题解析': `【错题解析】冷暖色调
+
+正确答案：蓝色属于冷色调
+
+冷色：蓝、紫、青、绿
+暖色：红、橙、黄`,
+
+    '三角形构图错题解析': `【错题解析】三角形构图
+
+正确答案：稳定平衡`,
+
+    '披麻皴错题解析': `【错题解析】披麻皴
+
+正确答案：土质山丘
+
+口诀：披麻软土，斧劈硬岩`,
+
+    '古诗词朗读讲解': `《题西林壁》朗读节奏：
+
+横看/成岭/侧成峰，
+远近/高低/各不同。
+不识/庐山/真面目，
+只缘/身在/此山中。`,
+
+    '初学乍练勋章详情': `🎨 初学乍练勋章
+获得条件：完成第一节课`,
+
+    '水墨小达人勋章详情': `🖌️ 水墨小达人勋章
+获得条件：完成《水墨丹青》全部24课时`,
+
+    '色彩练习：冷暖对比': `今日练习：冷暖对比
+
+步骤：
+1. 选择主题
+2. 暖色画近景，冷色画远景`
+  };
+
+  const DEFAULT_REPLY = `这是个很好的问题！
+
+根据美育知识库的内容，中国传统绘画博大精深。
+
+📚 来源：海峡美育知识库`;
+
+  function switchTab(tab){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    const pg=document.getElementById('pg-'+tab);
+    if(pg) pg.classList.add('active');
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    const tabEl=document.getElementById('tab-'+tab);
+    if(tabEl) tabEl.classList.add('active');
+    if(mainHd) mainHd.style.display='flex';
+    if(subHd) subHd.style.display='none';
+    if(phone) phone.classList.remove('sub-mode');
+    stack=[];
+    window.scrollTo(0,0);
+  }
+
+  function goTo(page,title){
+    const cur=document.querySelector('.page.active');
+    if(cur) stack.push(cur.id);
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    const target=document.getElementById('pg-'+page);
+    if(!target) return;
+    target.classList.add('active');
+    if(mainHd) mainHd.style.display='none';
+    if(subHd) subHd.style.display='flex';
+    if(subTitleEl) subTitleEl.textContent=title||'';
+    if(phone) phone.classList.add('sub-mode');
+
+    if(page==='course-detail'){
+      const el=document.getElementById('cdTitle');
+      const cov=document.getElementById('cdCover');
+      if(el) el.textContent=title;
+      if(cov) cov.textContent=title?title.slice(0,4):'课程';
+    }
+    if(page==='lec-detail'){
+      const el=document.getElementById('lecTitle');
+      if(el) el.textContent=title;
+    }
+    if(page==='work-detail'){
+      const el=document.getElementById('wdTitle');
+      const bg=document.getElementById('wdBg');
+      if(el) el.textContent='《'+title+'》';
+      if(bg) bg.textContent=title?title.slice(0,1):'山';
+    }
+    if(page==='chat') initChat(title);
+    window.scrollTo(0,0);
+  }
+
+  function goBack(){
+    if(stack.length===0){switchTab('home');return;}
+    const prev=stack.pop();
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById(prev).classList.add('active');
+    const mainPages=['pg-home','pg-course','pg-create','pg-stats','pg-mine'];
+    if(mainPages.includes(prev)){
+      if(mainHd) mainHd.style.display='flex';
+      if(subHd) subHd.style.display='none';
+      if(phone) phone.classList.remove('sub-mode');
+    }
+    window.scrollTo(0,0);
+  }
+
+  function setCat(el){
+    document.querySelectorAll('.cat').forEach(c=>c.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  function selStyle(el){
+    document.querySelectorAll('.style-c span').forEach(s=>{s.textContent=s.textContent.replace('✓ ','');});
+    const sp=el.querySelector('span');
+    if(sp) sp.textContent='✓ '+sp.textContent;
+  }
+
+  function doGenerate(){
+    const btn=document.getElementById('genBtn');
+    const txt=document.getElementById('promptTxt');
+    if(!btn) return;
+    btn.textContent='✨ 生成中…';btn.disabled=true;
+    setTimeout(()=>{
+      btn.textContent='✨ 生成作品';btn.disabled=false;
+      if(txt) txt.value='';
+      goTo('work-detail','新生成作品');
+    },1500);
+  }
+
+  function doSubmit(){
+    const btn=document.getElementById('submitBtn');
+    if(!btn) return;
+    btn.textContent='提交中…';btn.disabled=true;
+    setTimeout(()=>{
+      btn.textContent='✅ 已提交，等待老师点评';
+      btn.style.background='linear-gradient(135deg,#059669,#10B981)';
+      btn.disabled=false;
+    },1200);
+  }
+
+  function doRegister(){
+    const btn=document.getElementById('regBtn');
+    if(!btn) return;
+    btn.textContent='报名中…';btn.disabled=true;
+    setTimeout(()=>{
+      btn.textContent='✅ 报名成功！';
+      btn.style.background='linear-gradient(135deg,#059669,#10B981)';
+      const sn=document.getElementById('slotNum');
+      const bar=document.getElementById('slotBar');
+      if(sn) sn.textContent='43';
+      if(bar) bar.style.width='79%';
+      btn.disabled=false;
+    },1000);
+  }
+
+  function initChat(context){
+    const wrap=document.getElementById('chatWrap');
+    if(!wrap) return;
+    wrap.innerHTML='<div class="chat-tip">AI 美育助手 · 基于权威知识库</div><div class="msg ai"><div class="msg-av ai">AI</div><div class="bubble">你好！我是你的美育助手，请随时提问。<div class="bubble-ref"><strong>知识库：</strong>《中国画基础技法》《美育课程标准》</div></div></div><div class="quick-qs"><div class="qq" onclick="sendQ(this)">什么是留白？</div><div class="qq" onclick="sendQ(this)">青绿山水如何上色？</div><div class="qq" onclick="sendQ(this)">构图有哪些方法？</div><div class="qq" onclick="sendQ(this)">帮我生成一幅画</div></div>';
+    if(context && REPLIES[context]){
+      setTimeout(()=>appendAI(REPLIES[context], context==='帮我生成一幅画'),500);
+    }
+  }
+
+  function sendQ(el){
+    const q=el.textContent;
+    const qs=el.closest('.quick-qs');
+    if(qs) qs.remove();
+    appendUser(q);
+    setTimeout(()=>{
+      const reply=REPLIES[q]||DEFAULT_REPLY;
+      appendAI(reply, q==='帮我生成一幅画');
+    },800);
+  }
+
+  function sendMsg(){
+    const input=document.getElementById('chatInput');
+    if(!input || !input.value.trim()) return;
+    const q=input.value.trim();
+    input.value='';
+    appendUser(q);
+    setTimeout(()=>{
+      const reply=REPLIES[q]||DEFAULT_REPLY;
+      appendAI(reply,false);
+    },800);
+  }
+
+  function esc(s){return String(s).replace(/[&<>"']/g,c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));}
+  function nl2br(s){return esc(s).replace(/\n/g,'<br>');}
+
+  function appendUser(text){
+    const wrap=document.getElementById('chatWrap');
+    if(!wrap) return;
+    const div=document.createElement('div');
+    div.className='msg me';
+    div.innerHTML='<div class="msg-av me">我</div><div class="bubble">'+nl2br(text)+'</div>';
+    wrap.appendChild(div);
+    div.scrollIntoView({behavior:'smooth'});
+  }
+
+  function appendAI(text, showImg){
+    const wrap=document.getElementById('chatWrap');
+    if(!wrap) return;
+    const imgHtml=showImg?'<div class="ai-img">🏔️ 山水</div>':'';
+    const div=document.createElement('div');
+    div.className='msg ai';
+    div.innerHTML='<div class="msg-av ai">AI</div><div class="bubble">'+nl2br(text)+imgHtml+'<div class="bubble-ref"><strong>来源：</strong>海峡美育知识库</div></div>';
+    wrap.appendChild(div);
+    div.scrollIntoView({behavior:'smooth'});
+  }
+
+  Object.assign(window,{
+    switchTab, goTo, goBack, setCat, selStyle,
+    doGenerate, doSubmit, doRegister,
+    initChat, sendQ, sendMsg, appendUser, appendAI
+  });
+
+  function boot(){
+    phone=document.getElementById('phone');
+    mainHd=document.getElementById('mainHd');
+    subHd=document.getElementById('subHd');
+    subTitleEl=document.getElementById('subTitle');
+    switchTab('home');
+  }
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',boot);
+  }else{
+    boot();
+  }
+})();
+</script>
+</body>
+</html>
+
